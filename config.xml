@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="it.sillabare.www" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Sillabiere</name>
+    <description>Sample Apache Cordova App</description>
+    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
+        Apache Cordova Team
+    </author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+
+<platform name="android">
+
+
+  
+ 
+    <preference name="SplashScreenDelay" value="3500"/>
+ 
+   
+<preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/screen/splash-port-quadro.png" />
+<preference name="AndroidWindowSplashScreenBackground" value="#b6184f" />
+
+ 
+
+ 
+
+    
+    <preference name="orientation" value="portrait" />
+    <preference name="AndroidXEnabled" value="true" />    
+       <resource-file src="resources/colors.xml" target="/app/src/main/res/values/colors.xml" />    
+          <icon density="hdpi" background="@color/background" foreground="resources/hdpi.png" />
+    </platform>
+</widget>
