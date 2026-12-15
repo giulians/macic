@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'www.zip'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,6 +31,12 @@ jobs:
           rm -rf www && mkdir www
           unzip -o www.zip -d www/
           if [ -d "www/www" ]; then mv www/www/* www/ && rm -rf www/www; fi
+          mkdir -p resources
+          if [ -f "www/res/icon/android/icon-hdpi.png" ]; then
+            for size in ldpi mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              cp www/res/icon/android/icon-hdpi.png resources/${size}.png
+            done
+          fi
           npm install
           cordova prepare android
           cordova build android
