@@ -1,4 +1,4 @@
-name: Genera APK da Zip
+name: Genera APK Silla
 
 on:
   push:
@@ -24,20 +24,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Crea progetto Cordova ed estrai www.zip
+      - name: Estrai www.zip e compila Silla
         run: |
           npm install -g cordova
-          cordova create app_temp com.miaapp.generata "Mia App"
-          cd app_temp
-          rm -rf www/*
-          unzip -o ../www.zip -d www/
+          rm -rf www && mkdir www
+          unzip -o www.zip -d www/
           if [ -d "www/www" ]; then mv www/www/* www/ && rm -rf www/www; fi
-          cordova platform add android
+          npm install
+          cordova prepare android
           cordova build android
 
       - name: Pubblica APK pronto per il download
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ultima-build
-          name: Ultima App Generata
-          files: app_temp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          name: Silla APK Aggiornato
+          files: platforms/android/app/build/outputs/apk/debug/app-debug.apk
